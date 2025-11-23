@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PizzaConstructor.ViewsModels"
+             x:Class="PizzaConstructor.MainPage"
+             Title="Конструктор піци">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Margin="0,0,0,20">
+            <Label Text="Створіть свою ідеальну піцу!"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+            <Label Text="Виберіть інгредієнти, натискаючи на картинки"
+               FontSize="16"
+               TextColor="Gray"
+               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Ingredients}">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                 Span="4"
+                                 HorizontalItemSpacing="15"
+                                 VerticalItemSpacing="15" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Прив'язати зміну колбора -->
+                        <Frame BorderColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                           CornerRadius="10"
+                           Padding="10"
+                           HasShadow="True">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}},
+                            Path=ToggleIngredientCommand}"
+                                CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="8">
+                                <Image Source="{Binding ImagePath}"
+                                   HeightRequest="40"
+                                   Aspect="AspectFit" />
+                                <Label Text="{Binding Name}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding Price, StringFormat='{0:F0} грн'}"
+                                   FontSize="12"
+                                   TextColor="Green"
+                                   HorizontalOptions="Center" />
+                                <Label Text="{Binding Category}"
+                                   FontSize="10"
+                                   TextColor="Gray"
+                                   HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+        <Grid Grid.Row="2"
+          ColumnDefinitions="*, Auto"
+          Padding="0, 10, 0 , 0"
+          ColumnSpacing="20">
+
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                <Label Text="Загальна вартість"
+                   FontSize="16"
+                   TextColor="Gray"/>
+                <Label Text="{Binding TotalPrice, StringFormat='{0:F0} грн'}"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="Green"/>
+            </VerticalStackLayout>
+            <Button Grid.Column="2"
+                Text="Сформувати замовлення"
+                Command="{Binding ShowSummaryCommand}"
+                FontSize="18"
+                BackgroundColor="Orange"
+                TextColor="White"
+                CornerRadius="10"
+                Padding="30, 15"
+                VerticalOptions="Center"/>
+        </Grid>
+    </Grid>
+
+</ContentPage>

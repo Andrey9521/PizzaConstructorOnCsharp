@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzaConstructor.Views.SummaryPage"
+             Title="Ваше замовлення">
+
+    <VerticalStackLayout Padding="40" Spacing="15">
+        <Label Text="Ваше замовлення" FontSize="24" FontAttributes="Bold" TextColor="Cornsilk" HorizontalOptions="Center"/>
+        <CollectionView ItemsSource="{Binding Order.SelectedIngredients}">
+            <CollectionView.ItemTemplate >
+                <DataTemplate >
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Padding="0,10,0,0">
+                        <Image Source="{Binding ImagePath}" HeightRequest="40"/>
+                        <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                        <Label Text="{Binding Price, StringFormat='{0} грн'}" TextColor="Green"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        
+        <Label Text="{Binding Order.TotalPrice, StringFormat='Всього: {0} грн'}"
+               FontSize="20"
+               TextColor="Orange"
+               HorizontalOptions="Center"/>
+
+       
+        <Image Source="{Binding QrCodeImage}" HeightRequest="200" HorizontalOptions="Center"/>
+
+    </VerticalStackLayout>
+</ContentPage>
